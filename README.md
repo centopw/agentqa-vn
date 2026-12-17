@@ -33,10 +33,14 @@ Kết luận: `KHOP` (≥6/7 + đúng echo) · `NGHI_NGO` (≥4/7 + đúng echo)
 
 | Model gửi tới | Kết luận | Đạt | Trung vị | Model thực sự trả lời |
 |---|---|---|---|---|
-| llama-3.3-70b | KHONG_KHOP | 7/7 | 2738 ms | nvidia/nemotron-3.5-super-vl:free, upstage/solar-mini-4-5-free |
-| qwen3.5-397b | KHONG_KHOP | 4/7 | 2062 ms | upstage/solar-mini-4-5-free, nvidia/nemotron-3.5-super-vl:free, nvidia/nemotron-3-ultra-550b-a55b:free |
-| auto | KHONG_KHOP | 3/7 | 1806 ms | nvidia/nemotron-3-ultra-550b-a55b:free, nvidia/nemotron-3.5-super-vl:free, openrouter/free |
-| gpt-oss-120b | KHONG_KHOP | 3/7 | 4437 ms | gpt-oss-120b |
+| qwen3.5-397b | KHONG_KHOP | 7/7 | 1768 ms | nvidia/nemotron-3.5-super-vl:free, nvidia/nemotron-3-ultra-550b-a55b:free |
+| llama-3.3-70b | KHONG_KHOP | 7/7 | 2062 ms | nvidia/nemotron-3.5-super-vl:free, nvidia/nemotron-3-ultra-550b-a55b:free |
+| nemotron-3-ultra-550b | KHONG_KHOP | 7/7 | 2786 ms | nvidia/nemotron-3-ultra-550b-a55b:free, upstage/solar-mini-4-5-free, nvidia/nemotron-3.5-super-vl:free |
+| fusion | KHONG_KHOP | 7/7 | 2966 ms | nvidia/nemotron-3.5-super-vl:free, fusion, nvidia/nemotron-3-ultra-550b-a55b:free |
+| deepseek-v4.1-flash | KHONG_KHOP | 6/7 | 1721 ms | nvidia/nemotron-3.5-super-vl:free |
+| qwen3.8-27b | KHONG_KHOP | 6/7 | 2154 ms | nvidia/nemotron-3.5-super-vl:free |
+| auto | KHONG_KHOP | 5/7 | 11794 ms | nvidia/nemotron-3-ultra-550b-a55b:free, upstage/solar-mini-4-5-free, nvidia/nemotron-3.5-super-vl:free, koboldcpp/L3-Super-Nova-RP-8B |
+| gpt-oss-120b | KHONG_KHOP | 2/7 | 4338 ms | gpt-oss-120b |
 
 Ngày đo: 2026-12-17. Dữ liệu máy đọc: [`leaderboard.json`](./leaderboard.json).
 

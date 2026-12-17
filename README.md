@@ -8,7 +8,7 @@ trong ~30 giây.
 - Bảng xếp hạng (miễn phí, cập nhật hằng ngày): **https://llm.hce.vn/eval/leaderboard**
 - Báo cáo mẫu: **https://llm.hce.vn/eval/sample**
 
-Giá: **990.000₫ / lần**. Trả bằng chuyển khoản VietQR (MBBank `VQRQANZQY9866`), hệ thống tự khớp
+Giá: **99.000₫ / lần**. Trả bằng chuyển khoản VietQR (MBBank `VQRQANZQY9866`), hệ thống tự khớp
 đơn qua webhook SePay rồi chạy kiểm tra. Không cần đăng ký tài khoản, không cần thẻ quốc tế.
 
 ## 7 bài kiểm tra
@@ -45,7 +45,7 @@ Ngày đo: 2026-12-17. Dữ liệu máy đọc: [`leaderboard.json`](./leaderboa
 # 1. Tạo đơn kiểm tra → nhận mã đơn + link VietQR
 curl -s -X POST https://llm.hce.vn/eval/order \
   -d 'base=https://api.example.com/v1&model=deepseek-v4.1-flash&key=sk-...'
-# 2. Chuyển khoản 990.000₫, nội dung = mã đơn (VD: QAxxxxxx)
+# 2. Chuyển khoản 99.000₫, nội dung = mã đơn (VD: QAxxxxxx)
 # 3. Trang đơn tự chuyển sang bước chạy kiểm tra khi webhook SePay báo tiền về.
 ```
 

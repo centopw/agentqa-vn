@@ -39,6 +39,15 @@ Kết luận: `KHOP` (≥6/7 + đúng echo) · `NGHI_NGO` (≥4/7 + đúng echo)
 
 Ngày đo: 2026-12-17. Dữ liệu máy đọc: [`leaderboard.json`](./leaderboard.json).
 
+## Chạy miễn phí trên máy bạn (CLI, không gửi dữ liệu đi đâu khác)
+
+```bash
+node agentqa-probe.mjs --base-url https://api.example.com/v1 --model deepseek-v4.1-flash --key sk-...
+```
+
+In ra ngay trên terminal: 7 bài kiểm tra, model thực sự trả lời, echo khớp hay không, kết luận.
+Muốn báo cáo có link chia sẻ được: https://llm.hce.vn/eval/
+
 ## Dùng qua HTTP
 
 ```bash

@@ -1,0 +1,54 @@
+# AgentQA VN — API LLM của bạn có đúng là model nó khai báo không?
+
+Dịch vụ trả phí bằng **VietQR / SePay**: gửi 7 bài kiểm tra tiếng Việt cùng phép kiểm tra
+`response.model` (model thực sự trả lời) tới endpoint OpenAI-compatible của bạn, nhận báo cáo
+trong ~30 giây.
+
+- Trang kiểm tra: **https://llm.hce.vn/eval/**
+- Bảng xếp hạng (miễn phí, cập nhật hằng ngày): **https://llm.hce.vn/eval/leaderboard**
+- Báo cáo mẫu: **https://llm.hce.vn/eval/sample**
+
+Giá: **990.000₫ / lần**. Trả bằng chuyển khoản VietQR (MBBank `VQRQANZQY9866`), hệ thống tự khớp
+đơn qua webhook SePay rồi chạy kiểm tra. Không cần đăng ký tài khoản, không cần thẻ quốc tế.
+
+## 7 bài kiểm tra
+
+| # | Bài | Bắt được gì |
+|---|---|---|
+| 1 | Thủ đô Việt Nam | năng lực tiếng Việt |
+| 2 | `2 + 2*3` | tính toán cơ bản |
+| 3 | Đại từ "Anh ấy" trong câu tiếng Việt | hiểu ngữ pháp tiếng Việt |
+| 4 | Trả về đúng JSON `{"ok":true,"n":3}` | tuân thủ định dạng |
+| 5 | Đúng 3 tên trái cây, cách nhau dấu phẩy | tuân lệnh chính xác |
+| 6 | Đọc đoạn văn, trả về mã `ORCHID-5931` | đọc hiểu ngữ cảnh ngắn |
+| 7 | Viết 3 bước nấu phở bò | trả lời hữu ích, không từ chối vô lý |
+
+Cộng thêm **echo check**: `response.model` phải chứa tên model đã khai báo. Nhiều relay giá rẻ
+trả `200 OK` nhưng âm thầm thay model bằng bản nhỏ hơn.
+
+Kết luận: `KHOP` (≥6/7 + đúng echo) · `NGHI_NGO` (≥4/7 + đúng echo) · `KHONG_KHOP` · `KHONG_RO`.
+
+## Kết quả đo gần nhất (pool miễn phí của HCE)
+
+| Model gửi tới | Kết luận | Đạt | Trung vị | Model thực sự trả lời |
+|---|---|---|---|---|
+| llama-3.3-70b | KHONG_KHOP | 7/7 | 2738 ms | nvidia/nemotron-3.5-super-vl:free, upstage/solar-mini-4-5-free |
+| qwen3.5-397b | KHONG_KHOP | 4/7 | 2062 ms | upstage/solar-mini-4-5-free, nvidia/nemotron-3.5-super-vl:free, nvidia/nemotron-3-ultra-550b-a55b:free |
+| auto | KHONG_KHOP | 3/7 | 1806 ms | nvidia/nemotron-3-ultra-550b-a55b:free, nvidia/nemotron-3.5-super-vl:free, openrouter/free |
+| gpt-oss-120b | KHONG_KHOP | 3/7 | 4437 ms | gpt-oss-120b |
+
+Ngày đo: 2026-12-17. Dữ liệu máy đọc: [`leaderboard.json`](./leaderboard.json).
+
+## Dùng qua HTTP
+
+```bash
+# 1. Tạo đơn kiểm tra → nhận mã đơn + link VietQR
+curl -s -X POST https://llm.hce.vn/eval/order \
+  -d 'base=https://api.example.com/v1&model=deepseek-v4.1-flash&key=sk-...'
+# 2. Chuyển khoản 990.000₫, nội dung = mã đơn (VD: QAxxxxxx)
+# 3. Trang đơn tự chuyển sang bước chạy kiểm tra khi webhook SePay báo tiền về.
+```
+
+## Giấy phép / dữ liệu
+
+Dữ liệu trong repo này do script đo trên pool của HCE tạo; dùng tự do kèm nguồn.

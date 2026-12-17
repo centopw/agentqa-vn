@@ -7,6 +7,7 @@ trong ~30 giây.
 - Trang kiểm tra: **https://llm.hce.vn/eval/**
 - Bảng xếp hạng (miễn phí, cập nhật hằng ngày): **https://llm.hce.vn/eval/leaderboard**
 - Báo cáo mẫu: **https://llm.hce.vn/eval/sample**
+- Kiểm tra nhanh miễn phí (3/7 bài): **https://llm.hce.vn/eval/quick**
 
 Giá: **99.000₫ / lần**. Trả bằng chuyển khoản VietQR (MBBank `VQRQANZQY9866`), hệ thống tự khớp
 đơn qua webhook SePay rồi chạy kiểm tra. Không cần đăng ký tài khoản, không cần thẻ quốc tế.

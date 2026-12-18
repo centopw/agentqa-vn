@@ -36,16 +36,16 @@ Kết luận: `KHOP` (≥6/7 + đúng echo) · `NGHI_NGO` (≥4/7 + đúng echo)
 
 | Model gửi tới | Kết luận | Đạt | Trung vị | Model thực sự trả lời |
 |---|---|---|---|---|
-| qwen3.5-397b | KHONG_KHOP | 7/7 | 1768 ms | nvidia/nemotron-3.5-super-vl:free, nvidia/nemotron-3-ultra-550b-a55b:free |
-| llama-3.3-70b | KHONG_KHOP | 7/7 | 2062 ms | nvidia/nemotron-3.5-super-vl:free, nvidia/nemotron-3-ultra-550b-a55b:free |
-| nemotron-3-ultra-550b | KHONG_KHOP | 7/7 | 2786 ms | nvidia/nemotron-3-ultra-550b-a55b:free, upstage/solar-mini-4-5-free, nvidia/nemotron-3.5-super-vl:free |
-| fusion | KHONG_KHOP | 7/7 | 2966 ms | nvidia/nemotron-3.5-super-vl:free, fusion, nvidia/nemotron-3-ultra-550b-a55b:free |
-| deepseek-v4.1-flash | KHONG_KHOP | 6/7 | 1721 ms | nvidia/nemotron-3.5-super-vl:free |
-| qwen3.8-27b | KHONG_KHOP | 6/7 | 2154 ms | nvidia/nemotron-3.5-super-vl:free |
-| auto | KHONG_KHOP | 5/7 | 11794 ms | nvidia/nemotron-3-ultra-550b-a55b:free, upstage/solar-mini-4-5-free, nvidia/nemotron-3.5-super-vl:free, koboldcpp/L3-Super-Nova-RP-8B |
-| gpt-oss-120b | KHONG_KHOP | 2/7 | 4338 ms | gpt-oss-120b |
+| qwen3.5-397b | KHONG_KHOP | 7/7 | 2893 ms | nvidia/nemotron-3.5-super-vl:free |
+| auto | KHONG_KHOP | 7/7 | 4203 ms | qwen3.6-35b-a3b, upstage/solar-mini-4-5-free, nvidia/nemotron-3.5-super-vl:free, laguna-xs-2.1, gemma-4-26b-a4b, Qwen/Qwen3.8-Flash-Next |
+| qwen3.8-27b | KHONG_KHOP | 7/7 | 6353 ms | nvidia/nemotron-3.5-super-vl:free |
+| nemotron-3-ultra-550b | KHONG_KHOP | 6/7 | 2168 ms | nvidia/nemotron-3-ultra-550b-a55b:free, nvidia/nemotron-3.5-super-vl:free |
+| deepseek-v4.1-flash | KHONG_KHOP | 6/7 | 2217 ms | upstage/solar-mini-4-5-free, nvidia/nemotron-3.5-super-vl:free |
+| llama-3.3-70b | KHONG_KHOP | 6/7 | 4678 ms | upstage/solar-mini-4-5-free, nvidia/nemotron-3.5-super-vl:free |
+| gpt-oss-120b | KHONG_KHOP | 1/7 | 3774 ms | gpt-oss-120b |
+| fusion | KHONG_RO | 0/7 | — ms | — |
 
-Ngày đo: 2026-12-17. Dữ liệu máy đọc: [`leaderboard.json`](./leaderboard.json).
+Ngày đo: 2026-12-18. Dữ liệu máy đọc: [`leaderboard.json`](./leaderboard.json).
 
 ## Chạy miễn phí trên máy bạn (CLI, không gửi dữ liệu đi đâu khác)
 

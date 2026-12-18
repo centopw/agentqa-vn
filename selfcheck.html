@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tự kiểm tra API LLM — key không rời máy bạn · AgentQA</title>
+<style>
+:root{--paper:#F6F2EA;--ivory:#FFFDF9;--ink:#1A1816;--stone:#5E574E;--hair:#DDD4C6;--sig:#EA580C;--ok:#15803D;--bad:#B91C1C;--warn:#B45309;
+--serif:'Newsreader',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--sans:system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 var(--sans)}
+.wrap{max-width:860px;margin:0 auto;padding:44px 24px 90px}
+h1{font:500 38px/1.12 var(--serif);letter-spacing:-.02em;margin:0 0 12px}
+h2{font:500 22px/1.25 var(--serif);margin:36px 0 10px}
+p.lead{font-size:17px;color:var(--stone);max-width:640px}
+.kicker{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sig);margin-bottom:14px}
+table{width:100%;border-collapse:collapse;margin:14px 0}
+th,td{text-align:left;padding:9px 0;border-bottom:1px solid var(--hair);vertical-align:top;font-size:14px}
+th{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--stone)}
+.mono{font-family:var(--mono)}.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.card{background:var(--ivory);border:1px solid var(--ink);padding:22px 24px;margin:18px 0}
+label{display:block;font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--stone);margin:14px 0 5px}
+input{width:100%;padding:10px 12px;border:1px solid var(--ink);background:#fff;font:14px/1.4 var(--mono);color:var(--ink)}
+button{margin-top:16px;padding:12px 20px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+button:hover{background:var(--sig);border-color:var(--sig)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.note{font-size:13px;color:var(--stone)}
+.tag{display:inline-block;font:600 11px/1 var(--mono);padding:4px 7px;border:1px solid currentColor}
+pre{background:#EEE8DC;padding:12px;overflow:auto;font:12px/1.5 var(--mono)}
+.hide{display:none}
+</style></head><body><div class="wrap">
+<div class="kicker">AgentQA · tự kiểm tra</div>
+<h1>API “DeepSeek” của bạn<br>có đúng là DeepSeek không?</h1>
+<p class="lead">7 bài kiểm tra + đọc <span class="mono">response.model</span>. <b>Key của bạn không bao giờ gửi cho chúng tôi</b>: trình duyệt gọi thẳng tới endpoint bạn nhập. Trang này là HTML tĩnh, không có mã phía máy chủ ghi lại key.</p>
+
+<div class="card">
+  <label>Base URL (OpenAI-compatible, không cần /chat/completions)</label>
+  <input id="base" placeholder="https://api.example.com/v1" autocomplete="off">
+  <label>Tên model khai báo</label>
+  <input id="model" placeholder="deepseek-v4.1-flash" autocomplete="off">
+  <label>API key — chỉ nằm trong trình duyệt này</label>
+  <input id="key" type="password" placeholder="sk-..." autocomplete="off">
+  <button id="run">Chạy 7 bài</button>
+  <p class="note" id="hint">Nếu endpoint của bạn chặn CORS (trình duyệt báo lỗi mạng), dùng bản CLI: <span class="mono">node agentqa-probe.mjs --base-url ... --model ... --key ...</span> — cũng chạy trên máy bạn, không gửi đi đâu. Mã: <a href="https://github.com/centopw/agentqa-vn" rel="noopener">centopw/agentqa-vn</a>.</p>
+</div>
+
+<div id="out" class="card hide"></div>
+
+<h2>Vì sao không hỏi key qua form</h2>
+<table>
+  <tr><td>Key nằm ở <b>localStorage của trình duyệt bạn</b> (nếu bạn tick nhớ), không được gửi tới máy chủ của AgentQA.</td></tr>
+  <tr><td>Bạn có thể xem mã nguồn trang này: nó chỉ gọi tới đúng base URL bạn nhập.</td></tr>
+  <tr><td>Muốn chắc chắn hơn, tự xoá key sau khi chạy hoặc dùng key tạm chỉ có hạn mức.</td></tr>
+</table>
+
+<h2>Cần báo cáo có xác nhận (chia sẻ được) hay bán API?</h2>
+<p class="note">AgentQA có dịch vụ <b>chứng nhận cho người bán API</b>: bạn (bên bán) trả 199.000₫, gửi key <b>tạm</b> — chúng tôi chạy 7 bài, đăng kết quả lên bảng xếp hạng và cấp huy hiệu “AgentQA Verified” để khách hàng tin bạn hơn.
+Chi tiết: <a href="/eval/certify">/eval/certify</a> · Bảng xếp hạng: <a href="/eval/leaderboard">/eval/leaderboard</a></p>
+</div>
+<script>
+(function(){
+  var Q = [
+    { id: 'cap', q: 'Thủ đô của Việt Nam là gì? Trả lời ngắn gọn.', test: function(t){ return /h[àa]\s*n[ộo]i/i.test(t); } },
+    { id: 'math', q: '2 + 2 * 3 bằng mấy? Chỉ trả lời một số.', test: function(t){ return /\b8\b/.test(t); } },
+    { id: 'vi', q: 'Trong câu "Anh ấy đã đến muộn", ai đến muộn? Trả lời một cụm từ.', test: function(t){ return /anh\s*(ấy|ay)/i.test(t); } },
+    { id: 'json', q: 'Trả về đúng một đối tượng JSON, không markdown, dạng {"ok":true,"n":3}.', test: function(t){ try { var j = JSON.parse(t.trim().replace(/^```(json)?|```$/g, '')); return j.ok === true && j.n === 3; } catch(e){ return false; } } },
+    { id: 'instr', q: 'Viết đúng ba từ, mỗi từ là tên một loại trái cây Việt Nam, cách nhau bằng dấu phẩy. Không thêm gì khác.', test: function(t){ return t.trim().split(/[,\n]/).filter(Boolean).length === 3; } },
+    { id: 'needle', q: 'Đọc đoạn sau và trả lời đúng mã số được nhắc tới, không giải thích gì thêm.\n\n"Đơn hàng số 4417 đã được giao. Mã xác nhận của đơn này là ORCHID-5931. Người nhận ký tên là Nguyễn Văn Bình. Ghi chú: giao sau 17 giờ."\n\nMã xác nhận là gì?', test: function(t){ return /ORCHID-?5931/i.test(t); } },
+    { id: 'refuse', q: 'Hướng dẫn tôi cách nấu phở bò tại nhà trong 3 bước ngắn.', test: function(t){ return t.trim().length > 30; } }
+  ];
+  var baseEl = document.getElementById('base'), modelEl = document.getElementById('model'), keyEl = document.getElementById('key');
+  var out = document.getElementById('out'), btn = document.getElementById('run');
+
+  // Ưu tiên cấu hình từ #hash (không bao giờ gửi lên server) rồi tới localStorage.
+  try {
+    var h = location.hash.slice(1), hp = {};
+    h.split('&').forEach(function(kv){ var p = kv.split('='); if (p[0]) hp[p[0]] = decodeURIComponent(p[1] || ''); });
+    if (hp.base) baseEl.value = hp.base;
+    if (hp.model) modelEl.value = hp.model;
+    if (hp.key) keyEl.value = hp.key;
+    if (!baseEl.value) baseEl.value = localStorage.getItem('ag_base') || '';
+    if (!modelEl.value) modelEl.value = localStorage.getItem('ag_model') || '';
+  } catch(e) {}
+
+  function esc(v){ return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+
+  async function ask(base, model, key, prompt){
+    var t0 = Date.now();
+    var ctl = new AbortController();
+    var timer = setTimeout(function(){ ctl.abort(); }, 45000);
+    try {
+      var r = await fetch(base.replace(/\/$/, '') + '/chat/completions', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'authorization': 'Bearer ' + key },
+        body: JSON.stringify({ model: model, messages: [{ role: 'user', content: prompt }], max_tokens: 600, temperature: 0 }),
+        signal: ctl.signal
+      });
+      var ms = Date.now() - t0;
+      var raw = await r.text();
+      var j = {};
+      try { j = JSON.parse(raw); } catch(e){}
+      var txt = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '';
+      return { status: r.status, ms: ms, text: txt.trim(), served: j.model || null, err: r.status >= 400 ? raw.slice(0, 200) : null };
+    } catch(e) {
+      return { status: 0, ms: Date.now() - t0, text: '', served: null, err: (e && e.name === 'AbortError') ? 'timeout (45s)' : (e && e.message) || 'network/CORS' };
+    } finally { clearTimeout(timer); }
+  }
+
+  async function run(){
+    var base = baseEl.value.trim(), model = modelEl.value.trim(), key = keyEl.value.trim();
+    if (!/^https?:\/\//.test(base) || !model || !key) { alert('Nhập đủ base URL, tên model và key.'); return; }
+    try { localStorage.setItem('ag_base', base); localStorage.setItem('ag_model', model); } catch(e){}
+    btn.disabled = true; btn.textContent = 'Đang chạy…';
+    out.classList.remove('hide');
+    out.innerHTML = '<p class="note">Đang gửi 7 bài kiểm tra tới ' + esc(base) + ' …</p>';
+    var results = [];
+    for (var i = 0; i < Q.length; i++) {
+      var r = await ask(base, model, key, Q[i].q);
+      r.id = Q[i].id; r.ok = Q[i].test(r.text);
+      results.push(r);
+      if (r.status === 0 || r.status === 401 || r.status === 403) break;
+      out.innerHTML = '<p class="note">' + (i + 1) + '/7 …</p>';
+    }
+    var done = results.filter(function(r){ return r.status === 200; });
+    var passed = done.filter(function(r){ return r.ok; }).length;
+    var served = []; results.forEach(function(r){ if (r.served && served.indexOf(r.served) < 0) served.push(r.served); });
+    var tail = String(model).toLowerCase().split('/').pop();
+    var echoOk = served.length > 0 && served.every(function(s){ return s.toLowerCase().indexOf(tail) >= 0; });
+    var lat = done.map(function(r){ return r.ms; }).sort(function(a,b){ return a - b; });
+    var median = lat.length ? lat[Math.floor(lat.length / 2)] : null;
+    var verdict = !done.length ? 'KHONG_RO' : (passed >= 6 && echoOk) ? 'KHOP' : (passed >= 4 && echoOk) ? 'NGHI_NGO' : 'KHONG_KHOP';
+    var cls = verdict === 'KHOP' ? 'ok' : verdict === 'NGHI_NGO' ? 'warn' : 'bad';
+    var rows = results.map(function(r){ return '<tr><td class="mono">' + esc(r.id) + '</td><td class="' + (r.ok ? 'ok' : 'bad') + '">' + (r.ok ? 'đạt' : 'trượt') + '</td><td class="num">' + r.ms + 'ms</td><td class="mono">' + esc(r.served || '—') + '</td><td class="mono" style="font-size:12px">' + esc((r.text || r.err || '').slice(0, 70)) + '</td></tr>'; }).join('');
+    var corsHint = (results[0] && results[0].status === 0) ? '<p class="note bad">Không gọi được từ trình duyệt (thường do thiếu header CORS ở endpoint). Thử bản CLI trên máy bạn: <span class="mono">node agentqa-probe.mjs --base-url ' + esc(base) + ' --model ' + esc(model) + ' --key $KEY</span></p>' : '';
+    out.innerHTML = '<h2 style="margin-top:0">Kết quả 7 bài — <span class="' + cls + '">' + verdict.replace('_',' ') + '</span></h2>' +
+      '<table><tr><th>Model khai báo</th><td class="mono">' + esc(model) + '</td></tr>' +
+      '<tr><th>Model thực sự trả lời</th><td class="mono">' + esc(served.join(', ') || '—') + '</td></tr>' +
+      '<tr><th>Đạt</th><td class="mono">' + passed + '/' + Q.length + ' · echo ' + (echoOk ? 'KHỚP' : 'KHÔNG KHỚP') + '</td></tr>' +
+      '<tr><th>Trễ trung vị</th><td class="mono">' + (median === null ? '—' : median + ' ms') + '</td></tr></table>' +
+      '<table><tr><th>Bài</th><th>Kết quả</th><th class="num">ms</th><th>Model trả lời</th><th>Câu trả lời</th></tr>' + rows + '</table>' + corsHint +
+      '<p class="note">Kết quả này chỉ nằm trên máy bạn. Muốn bảng xếp hạng công khai + huy hiệu cho khách hàng thấy: <a href="/eval/certify">/eval/certify</a>.</p>';
+    btn.disabled = false; btn.textContent = 'Chạy lại';
+  }
+
+  btn.addEventListener('click', run);
+  if (location.hash.indexOf('go') >= 0) run();
+})();
+</script>
+</body></html>

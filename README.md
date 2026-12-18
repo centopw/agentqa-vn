@@ -8,6 +8,7 @@ trong ~30 giây.
 - Bảng xếp hạng (miễn phí, cập nhật hằng ngày): **https://llm.hce.vn/eval/leaderboard**
 - Báo cáo mẫu: **https://llm.hce.vn/eval/sample**
 - Kiểm tra nhanh miễn phí (3/7 bài): **https://llm.hce.vn/eval/quick**
+- Checklist tự phân loại Luật Trí tuệ nhân tạo 134/2025/QH15 (40 câu, miễn phí, không phải ý kiến pháp lý): **https://github.com/centopw/ai-law-134-checklist**
 
 Giá: **99.000₫ / lần**. Trả bằng chuyển khoản VietQR (MBBank `VQRQANZQY9866`), hệ thống tự khớp
 đơn qua webhook SePay rồi chạy kiểm tra. Không cần đăng ký tài khoản, không cần thẻ quốc tế.

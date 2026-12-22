@@ -36,16 +36,16 @@ Kết luận: `KHOP` (≥6/7 + đúng echo) · `NGHI_NGO` (≥4/7 + đúng echo)
 
 | Model gửi tới | Kết luận | Đạt | Trung vị | Model thực sự trả lời |
 |---|---|---|---|---|
-| qwen3.5-397b | KHONG_KHOP | 7/7 | 2104 ms | nvidia/nemotron-3.5-super-vl:free |
-| deepseek-v4.1-flash | KHONG_KHOP | 7/7 | 2196 ms | nvidia/nemotron-3.5-super-vl:free |
-| nemotron-3-ultra-550b | KHONG_KHOP | 7/7 | 3020 ms | nvidia/nemotron-3.5-super-vl:free |
-| qwen3.8-27b | KHONG_KHOP | 7/7 | 3519 ms | nvidia/nemotron-3.5-super-vl:free |
-| auto | KHONG_KHOP | 7/7 | 10497 ms | koboldcpp/Qwen_Qwen3-0.6B-IQ4_XS, koboldcpp/L3-8B-Stheno-v3.2, kilo-auto/free, nvidia/nemotron-3.5-super-vl:free |
-| llama-3.3-70b | KHONG_KHOP | 6/7 | 3512 ms | nvidia/nemotron-3.5-super-vl:free |
-| fusion | KHONG_KHOP | 2/7 | 2053 ms | nvidia/nemotron-3.5-super-vl:free |
-| gpt-oss-120b | KHONG_KHOP | 1/7 | 1731 ms | gpt-oss-120b |
+| qwen3.5-397b | KHONG_KHOP | 7/7 | 3537 ms | nvidia/nemotron-3.5-super-vl:free, reflection/beam-contributor |
+| deepseek-v4.1-flash | KHONG_KHOP | 6/7 | 1450 ms | upstage/solar-mini-4-5-free, nvidia/nemotron-3.5-super-vl:free, reflection/beam-contributor |
+| nemotron-3-ultra-550b | KHONG_KHOP | 6/7 | 1542 ms | nvidia/nemotron-3.5-super-vl:free, reflection/beam-contributor, nvidia/nemotron-3-ultra-550b-a55b:free |
+| llama-3.3-70b | KHONG_KHOP | 6/7 | 1568 ms | upstage/solar-mini-4-5-free, nvidia/nemotron-3.5-super-vl:free, reflection/beam-contributor |
+| qwen3.8-27b | KHONG_KHOP | 6/7 | 1619 ms | nvidia/nemotron-3.5-super-vl:free, reflection/beam-contributor, Qwen3.8-27B, upstage/solar-mini-4-5-free |
+| fusion | KHONG_KHOP | 2/7 | 1808 ms | nvidia/nemotron-3.5-super-vl:free, reflection/beam-contributor |
+| auto | KHONG_KHOP | 2/7 | 3603 ms | nvidia/nemotron-3.5-super-vl:free, reflection/beam-contributor |
+| gpt-oss-120b | KHONG_KHOP | 1/7 | 2183 ms | gpt-oss-120b |
 
-Ngày đo: 2026-12-21. Dữ liệu máy đọc: [`leaderboard.json`](./leaderboard.json).
+Ngày đo: 2026-12-22. Dữ liệu máy đọc: [`leaderboard.json`](./leaderboard.json).
 
 ## Chạy miễn phí trên máy bạn (CLI, không gửi dữ liệu đi đâu khác)
 

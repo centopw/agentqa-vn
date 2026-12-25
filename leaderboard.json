@@ -1,21 +1,22 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "rows": [
   {
    "model": "auto",
    "verdict": "KHONG_KHOP",
-   "passed": 6,
+   "passed": 7,
    "total": 7,
    "answered": 7,
    "served": [
-    "kilo-auto/free",
     "reflection/beam-contributor",
-    "koboldcpp/mini-magnum-12b-v1.1",
-    "koboldcpp/L3-8B-Stheno-v3.2"
+    "nvidia/nemotron-3.5-super-vl:free",
+    "koboldcpp/L3-8B-Stheno-v3.2",
+    "Qwen3.8-27B",
+    "kilo-auto/free"
    ],
-   "median_ms": 6334,
-   "max_ms": 26434,
-   "ms": 136135
+   "median_ms": 3539,
+   "max_ms": 24089,
+   "ms": 110931
   },
   {
    "model": "fusion",
@@ -35,12 +36,12 @@
    "total": 7,
    "answered": 7,
    "served": [
-    "reflection/beam-contributor",
-    "nvidia/nemotron-3.5-super-vl:free"
+    "nvidia/nemotron-3.5-super-vl:free",
+    "reflection/beam-contributor"
    ],
-   "median_ms": 2383,
-   "max_ms": 8419,
-   "ms": 32384
+   "median_ms": 1860,
+   "max_ms": 9877,
+   "ms": 29389
   },
   {
    "model": "gpt-oss-120b",
@@ -51,68 +52,70 @@
    "served": [
     "gpt-oss-120b"
    ],
-   "median_ms": 3164,
-   "max_ms": 3164,
-   "ms": 15456
+   "median_ms": 2037,
+   "max_ms": 2037,
+   "ms": 14431
   },
   {
    "model": "llama-3.3-70b",
    "verdict": "KHONG_KHOP",
-   "passed": 7,
+   "passed": 6,
    "total": 7,
    "answered": 7,
    "served": [
     "nvidia/nemotron-3.5-super-vl:free",
     "reflection/beam-contributor"
    ],
-   "median_ms": 2581,
-   "max_ms": 14527,
-   "ms": 40330
+   "median_ms": 2249,
+   "max_ms": 7215,
+   "ms": 28031
   },
   {
    "model": "nemotron-3-ultra-550b",
-   "verdict": "KHONG_KHOP",
-   "passed": 6,
-   "total": 7,
-   "answered": 7,
-   "served": [
-    "nvidia/nemotron-3.5-super-vl:free",
-    "reflection/beam-contributor"
-   ],
-   "median_ms": 3596,
-   "max_ms": 16871,
-   "ms": 48414
-  },
-  {
-   "model": "qwen3.8-27b",
-   "verdict": "KHONG_KHOP",
-   "passed": 6,
-   "total": 7,
-   "answered": 7,
-   "served": [
-    "nvidia/nemotron-3.5-super-vl:free",
-    "Qwen3.8-27B",
-    "reflection/beam-contributor"
-   ],
-   "median_ms": 2030,
-   "max_ms": 11092,
-   "ms": 31203
-  },
-  {
-   "model": "deepseek-v4.1-flash",
    "verdict": "KHONG_KHOP",
    "passed": 7,
    "total": 7,
    "answered": 7,
    "served": [
     "reflection/beam-contributor",
+    "upstage/solar-mini-4-5-free",
     "nvidia/nemotron-3.5-super-vl:free"
    ],
-   "median_ms": 1108,
-   "max_ms": 4481,
-   "ms": 21565
+   "median_ms": 2011,
+   "max_ms": 4189,
+   "ms": 22194
+  },
+  {
+   "model": "qwen3.8-27b",
+   "verdict": "KHONG_KHOP",
+   "passed": 7,
+   "total": 7,
+   "answered": 7,
+   "served": [
+    "Qwen3.8-27B",
+    "upstage/solar-mini-4-5-free",
+    "nvidia/nemotron-3.5-super-vl:free",
+    "reflection/beam-contributor"
+   ],
+   "median_ms": 1752,
+   "max_ms": 9189,
+   "ms": 28938
+  },
+  {
+   "model": "deepseek-v4.1-flash",
+   "verdict": "KHONG_KHOP",
+   "passed": 6,
+   "total": 7,
+   "answered": 7,
+   "served": [
+    "nvidia/nemotron-3.5-super-vl:free",
+    "reflection/beam-contributor"
+   ],
+   "median_ms": 2459,
+   "max_ms": 12366,
+   "ms": 42278
   }
  ],
  "probes": 7,
- "updated": "2026-12-24T23:06:46.121Z"
+ "updated": "2026-12-25T23:05:56.849Z"
 }

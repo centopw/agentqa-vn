@@ -15,6 +15,11 @@ trong ~30 giây.
 Giá: **99.000₫ / lần**. Trả bằng chuyển khoản VietQR (MBBank `VQRQANZQY9866`), hệ thống tự khớp
 đơn qua webhook SePay rồi chạy kiểm tra. Không cần đăng ký tài khoản, không cần thẻ quốc tế.
 
+| Gói | Bạn nhận gì | Giá |
+|---|---|---|
+| Kiểm tra 1 lần | 7 bài + echo check, báo cáo có link chia sẻ được | 99.000₫ |
+| **Theo dõi 30 ngày** ([/eval/monitor](https://llm.hce.vn/eval/monitor)) | 30 lần đo (1/ngày), lịch sử + huy hiệu công khai tự cập nhật, cảnh báo webhook khi model bị tráo hoặc độ trễ tăng | 299.000₫ |
+
 ## 7 bài kiểm tra
 
 | # | Bài | Bắt được gì |

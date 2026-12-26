@@ -41,16 +41,16 @@ Kết luận: `KHOP` (≥6/7 + đúng echo) · `NGHI_NGO` (≥4/7 + đúng echo)
 
 | Model gửi tới | Kết luận | Đạt | Trung vị | Model thực sự trả lời |
 |---|---|---|---|---|
-| qwen3.8-27b | KHONG_KHOP | 7/7 | 1752 ms | Qwen3.8-27B, upstage/solar-mini-4-5-free, nvidia/nemotron-3.5-super-vl:free, reflection/beam-contributor |
-| qwen3.5-397b | KHONG_KHOP | 7/7 | 1860 ms | nvidia/nemotron-3.5-super-vl:free, reflection/beam-contributor |
-| nemotron-3-ultra-550b | KHONG_KHOP | 7/7 | 2011 ms | reflection/beam-contributor, upstage/solar-mini-4-5-free, nvidia/nemotron-3.5-super-vl:free |
-| auto | KHONG_KHOP | 7/7 | 3539 ms | reflection/beam-contributor, nvidia/nemotron-3.5-super-vl:free, koboldcpp/L3-8B-Stheno-v3.2, Qwen3.8-27B, kilo-auto/free |
-| llama-3.3-70b | KHONG_KHOP | 6/7 | 2249 ms | nvidia/nemotron-3.5-super-vl:free, reflection/beam-contributor |
-| deepseek-v4.1-flash | KHONG_KHOP | 6/7 | 2459 ms | nvidia/nemotron-3.5-super-vl:free, reflection/beam-contributor |
-| gpt-oss-120b | KHONG_KHOP | 1/7 | 2037 ms | gpt-oss-120b |
+| llama-3.3-70b | KHONG_KHOP | 7/7 | 1798 ms | nvidia/nemotron-3.5-super-vl:free, upstage/solar-mini-4-5-free |
+| nemotron-3-ultra-550b | KHONG_KHOP | 7/7 | 2547 ms | reflection/beam-contributor, nvidia/nemotron-3.5-super-vl:free |
+| qwen3.5-397b | KHONG_KHOP | 7/7 | 2800 ms | reflection/beam-contributor, nvidia/nemotron-3.5-super-vl:free |
+| auto | KHONG_KHOP | 7/7 | 2909 ms | nvidia/nemotron-3.5-super-vl:free, koboldcpp/L3-Super-Nova-RP-8B, Qwen3.8-27B, koboldcpp/mini-magnum-12b-v1.1, reflection/beam-contributor |
+| deepseek-v4.1-flash | KHONG_KHOP | 6/7 | 1477 ms | nvidia/nemotron-3.5-super-vl:free, reflection/beam-contributor |
+| qwen3.8-27b | KHONG_KHOP | 6/7 | 2233 ms | Qwen3.8-27B, upstage/solar-mini-4-5-free, nvidia/nemotron-3.5-super-vl:free, reflection/beam-contributor |
+| gpt-oss-120b | KHONG_KHOP | 1/7 | 1939 ms | gpt-oss-120b |
 | fusion | KHONG_RO | 0/7 | — ms | — |
 
-Ngày đo: 2026-12-25. Dữ liệu máy đọc: [`leaderboard.json`](./leaderboard.json).
+Ngày đo: 2026-12-26. Dữ liệu máy đọc: [`leaderboard.json`](./leaderboard.json).
 
 ## Chạy miễn phí trên máy bạn (CLI, không gửi dữ liệu đi đâu khác)
 

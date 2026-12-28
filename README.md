@@ -41,16 +41,16 @@ Kết luận: `KHOP` (≥6/7 + đúng echo) · `NGHI_NGO` (≥4/7 + đúng echo)
 
 | Model gửi tới | Kết luận | Đạt | Trung vị | Model thực sự trả lời |
 |---|---|---|---|---|
-| deepseek-v4.1-flash | KHONG_KHOP | 7/7 | 1765 ms | reflection/beam-contributor |
-| qwen3.8-27b | KHONG_KHOP | 7/7 | 1814 ms | Qwen3.8-27B, nvidia/nemotron-3.5-super-vl:free, reflection/beam-contributor |
-| nemotron-3-ultra-550b | KHONG_KHOP | 7/7 | 1886 ms | reflection/beam-contributor |
-| llama-3.3-70b | KHONG_KHOP | 7/7 | 2934 ms | nvidia/nemotron-3.5-super-vl:free, reflection/beam-contributor |
-| qwen3.5-397b | KHONG_KHOP | 7/7 | 3855 ms | reflection/beam-contributor, nvidia/nemotron-3.5-super-vl:free |
-| auto | KHONG_KHOP | 7/7 | 4917 ms | koboldcpp/mini-magnum-12b-v1.1, kilo-auto/free, reflection/beam-contributor |
-| fusion | KHONG_KHOP | 1/7 | 1671 ms | reflection/beam-contributor |
-| gpt-oss-120b | KHONG_KHOP | 1/7 | 2418 ms | gpt-oss-120b |
+| nemotron-3-ultra-550b | KHONG_KHOP | 7/7 | 1459 ms | nvidia/nemotron-3.5-super-vl:free, reflection/beam-contributor |
+| deepseek-v4.1-flash | KHONG_KHOP | 7/7 | 1563 ms | nvidia/nemotron-3.5-super-vl:free, reflection/beam-contributor |
+| llama-3.3-70b | KHONG_KHOP | 7/7 | 1769 ms | reflection/beam-contributor, nvidia/nemotron-3.5-super-vl:free |
+| qwen3.5-397b | KHONG_KHOP | 7/7 | 1882 ms | nvidia/nemotron-3.5-super-vl:free, reflection/beam-contributor |
+| auto | KHONG_KHOP | 7/7 | 6616 ms | reflection/beam-contributor, koboldcpp/L3-8B-Stheno-v3.2, kilo-auto/free, nvidia/nemotron-3.5-super-vl:free |
+| qwen3.8-27b | KHONG_KHOP | 6/7 | 2151 ms | Qwen3.8-27B, reflection/beam-contributor, nvidia/nemotron-3.5-super-vl:free |
+| fusion | KHONG_KHOP | 3/7 | 2427 ms | nvidia/nemotron-3.5-super-vl:free, reflection/beam-contributor |
+| gpt-oss-120b | KHONG_KHOP | 1/7 | 1650 ms | gpt-oss-120b |
 
-Ngày đo: 2026-12-27. Dữ liệu máy đọc: [`leaderboard.json`](./leaderboard.json).
+Ngày đo: 2026-12-28. Dữ liệu máy đọc: [`leaderboard.json`](./leaderboard.json).
 
 ## Chạy miễn phí trên máy bạn (CLI, không gửi dữ liệu đi đâu khác)
 
